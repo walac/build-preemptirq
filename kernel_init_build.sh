@@ -60,4 +60,5 @@ for k in "${!extra_configs[@]}"; do
             ./scripts/config --file "build/$k/.config" --enable "$c"
         fi
     done
+    make O=build/"$k" olddefconfig
 done
