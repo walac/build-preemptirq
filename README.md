@@ -16,7 +16,9 @@ support), not inside this repo.
 ## Files
 
 - `Containerfile` — Fedora 44 image with the kernel build toolchain
-  (gcc/make, clang/llvm, bpftool, libbpf-devel, dwarves, bc, openssl) plus
+  (gcc/make, clang/llvm/lld, bpftool, libbpf-devel, dwarves, bc, openssl,
+  Rust with `rust-src` and `bindgen`), cross compilers (see
+  [Cross compiling](#cross-compiling)), plus
   `build_kernel.sh` and `build_tracebench.sh` installed to `/usr/bin`.
 - `kernel_init_build.sh` — generates the four `build/<variant>/.config`
   files from the kernel tree's dist configs (regular config for the two
@@ -63,3 +65,33 @@ kernels installed on the system):
 ```sh
 build_tracebench.sh      # build and install the module against each kernel
 ```
+
+## Cross compiling
+
+For the supported targets below, pass `ARCH` and the corresponding toolchain
+option to `make`, for example
+`make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`.
+
+| `ARCH`       | `CROSS_COMPILE`                                   |
+|--------------|---------------------------------------------------|
+| `alpha`      | `alpha-linux-gnu-`                                |
+| `arc`        | `arc-linux-gnu-`                                  |
+| `arm`        | `arm-linux-gnu-`                                  |
+| `arm64`      | `aarch64-linux-gnu-`                              |
+| `hexagon`    | none, use `LLVM=1`                                |
+| `loongarch`  | `loongarch64-linux-gnu-`                          |
+| `m68k`       | `m68k-linux-gnu-`                                 |
+| `microblaze` | `microblaze-linux-gnu-`                           |
+| `mips`       | `mips64-linux-gnu-` (32- and 64-bit)              |
+| `openrisc`   | `openrisc-linux-gnu-`                             |
+| `parisc`     | `hppa-linux-gnu-`; `hppa64-linux-gnu-` for 64-bit |
+| `powerpc`    | `powerpc64-linux-gnu-` or `powerpc64le-linux-gnu-` |
+| `riscv`      | `riscv64-linux-gnu-` or `riscv32-linux-gnu-`      |
+| `s390`       | `s390x-linux-gnu-`                                |
+| `sparc`      | `sparc64-linux-gnu-` (32- and 64-bit)             |
+| `x86`        | `x86_64-linux-gnu-` (from a non-x86 host)         |
+| `xtensa`     | `xtensa-linux-gnu-`                               |
+
+`ARCH=um` builds only on an x86_64 host, with the native compiler.
+
+The `CROSS_COMPILE` prefixes come from Fedora's `gcc-*-linux-gnu` packages.
