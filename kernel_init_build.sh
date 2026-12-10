@@ -33,15 +33,18 @@ if ! "$use_vng"; then
 
 fi
 
+# Applied to every variant, before the per-variant configs below
+common_extra_configs=(EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES)
+
 declare -A extra_configs=(
-    [no-preemptirq]="EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES !DEBUG_PREEMPT"
-    [preemptirq]="EXPERT BPF_SYSCALL PREEMPT_TRACEPOINTS IRQFLAGS_TRACEPOINTS DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES !DEBUG_PREEMPT"
-    [tracer]="EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES PREEMPT_TRACER IRQSOFF_TRACER !DEBUG_PREEMPT"
-    [dbg-preempt]="EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES DEBUG_PREEMPT"
-    [no-preemptirq-rt]="EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES !DEBUG_PREEMPT PREEMPT_RT"
-    [preemptirq-rt]="EXPERT BPF_SYSCALL PREEMPT_TRACEPOINTS IRQFLAGS_TRACEPOINTS DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES !DEBUG_PREEMPT PREEMPT_RT"
-    [tracer-rt]="EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES PREEMPT_TRACER IRQSOFF_TRACER !DEBUG_PREEMPT PREEMPT_RT"
-    [dbg-preempt-rt]="EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES DEBUG_PREEMPT PREEMPT_RT"
+    [no-preemptirq]="!DEBUG_PREEMPT"
+    [preemptirq]="PREEMPT_TRACEPOINTS IRQFLAGS_TRACEPOINTS !DEBUG_PREEMPT"
+    [tracer]="PREEMPT_TRACER IRQSOFF_TRACER !DEBUG_PREEMPT"
+    [dbg-preempt]="DEBUG_PREEMPT"
+    [no-preemptirq-rt]="!DEBUG_PREEMPT PREEMPT_RT"
+    [preemptirq-rt]="PREEMPT_TRACEPOINTS IRQFLAGS_TRACEPOINTS !DEBUG_PREEMPT PREEMPT_RT"
+    [tracer-rt]="PREEMPT_TRACER IRQSOFF_TRACER !DEBUG_PREEMPT PREEMPT_RT"
+    [dbg-preempt-rt]="DEBUG_PREEMPT PREEMPT_RT"
 )
 
 for k in "${!extra_configs[@]}"; do
@@ -53,7 +56,7 @@ for k in "${!extra_configs[@]}"; do
     fi
     ./scripts/config --file "build/$k/.config" --set-str LOCALVERSION "-$k"
     # Configs prefixed with ! are disabled; others are enabled
-    for c in ${extra_configs[$k]}; do
+    for c in ${common_extra_configs[@]} ${extra_configs[$k]}; do
         if [[ "$c" == !* ]]; then
             ./scripts/config --file "build/$k/.config" --disable "${c#!}"
         else
