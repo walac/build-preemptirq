@@ -15,7 +15,7 @@ support), not inside this repo.
 
 ## Files
 
-- `Containerfile` — Fedora 44 image with the kernel build toolchain
+- `Containerfile` — Fedora 45 image with the kernel build toolchain
   (gcc/make, clang/llvm/lld, bpftool, libbpf-devel, dwarves, bc, openssl,
   Rust with `rust-src` and `bindgen`), cross compilers (see
   [Cross compiling](#cross-compiling)), plus

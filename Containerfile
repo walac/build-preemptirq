@@ -1,4 +1,4 @@
-FROM fedora:44
+FROM fedora:45
 
 # Standard Fedora kernel build toolchain (Fedora "Building a custom kernel"
 # wiki + Documentation/process/changes.rst minimal requirements), plus git
