@@ -40,11 +40,11 @@ declare -A extra_configs=(
     [no-preemptirq]="!DEBUG_PREEMPT"
     [preemptirq]="PREEMPT_TRACEPOINTS IRQFLAGS_TRACEPOINTS !DEBUG_PREEMPT"
     [tracer]="PREEMPT_TRACER IRQSOFF_TRACER !DEBUG_PREEMPT"
-    [dbg-preempt]="DEBUG_PREEMPT"
+    [dbg-preempt]="DEBUG_PREEMPT PREEMPT_TRACEPOINTS"
     [no-preemptirq-rt]="!DEBUG_PREEMPT PREEMPT_RT"
     [preemptirq-rt]="PREEMPT_TRACEPOINTS IRQFLAGS_TRACEPOINTS !DEBUG_PREEMPT PREEMPT_RT"
     [tracer-rt]="PREEMPT_TRACER IRQSOFF_TRACER !DEBUG_PREEMPT PREEMPT_RT"
-    [dbg-preempt-rt]="DEBUG_PREEMPT PREEMPT_RT"
+    [dbg-preempt-rt]="DEBUG_PREEMPT PREEMPT_RT PREEMPT_TRACEPOINTS"
 )
 
 for k in "${!extra_configs[@]}"; do
