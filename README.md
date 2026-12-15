@@ -24,9 +24,10 @@ support), not inside this repo.
   files from the kernel tree's dist configs (regular config for the two
   non-RT variants, `-rt` config for the two RT variants), tags each with a
   distinct `CONFIG_LOCALVERSION`, and enables the extra options each
-  variant needs (`CONFIG_BPF_SYSCALL` for all four; `CONFIG_PREEMPT_TRACEPOINTS`
-  and `CONFIG_IRQFLAGS_TRACEPOINTS` additionally for the two variants with
-  the preemptirq feature).
+  variant needs (`CONFIG_BPF_SYSCALL`, `CONFIG_STATIC_KEYS_SELFTEST`, and
+  `CONFIG_TEST_STATIC_KEYS` (as a module) for all four;
+  `CONFIG_PREEMPT_TRACEPOINTS` and `CONFIG_IRQFLAGS_TRACEPOINTS`
+  additionally for the two variants with the preemptirq feature).
 - `build_kernel.sh` — runs `olddefconfig`, builds, and `modules_install`
   for each of the four `build/<variant>` output directories.
 - `build_tracebench.sh` — builds and installs the out-of-tree `tracebench`

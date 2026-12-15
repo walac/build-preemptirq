@@ -33,8 +33,10 @@ if ! "$use_vng"; then
 
 fi
 
-# Applied to every variant, before the per-variant configs below
-common_extra_configs=(EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES)
+# Enabled in every variant, before the per-variant configs below
+common_extra_configs=(EXPERT BPF_SYSCALL DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES STATIC_KEYS_SELFTEST)
+# Built as modules (=m) in every variant, after the per-variant configs
+common_extra_modules=(TEST_STATIC_KEYS)
 
 declare -A extra_configs=(
     [no-preemptirq]="!DEBUG_PREEMPT"
@@ -63,5 +65,10 @@ for k in "${!extra_configs[@]}"; do
             ./scripts/config --file "build/$k/.config" --enable "$c"
         fi
     done
+
+    for m in ${common_extra_modules[@]}; do
+        ./scripts/config --file "build/$k/.config" --module "$m"
+    done
+
     make O=build/"$k" olddefconfig
 done
